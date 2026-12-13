@@ -101,6 +101,10 @@
     <string name="announcement_body_hint">نص الرسالة</string>
     <string name="post">نشر</string>
     <string name="announcement_posted">تم نشر الإعلان بنجاح</string>
+    <string name="announcement_updated">تم تحديث الإعلان بنجاح</string>
+    <string name="delete_announcement_title">حذف الإعلان؟</string>
+    <string name="delete_announcement_message">سيتم حذف هذا الإعلان نهائياً.</string>
+    <string name="delete">حذف</string>
     <string name="ann_cat_general">عام</string>
     <string name="ann_cat_maintenance">صيانة</string>
     <string name="ann_cat_emergency">طارئ</string>

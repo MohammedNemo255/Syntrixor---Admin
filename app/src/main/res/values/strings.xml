@@ -104,6 +104,10 @@
     <string name="announcement_body_hint">Message</string>
     <string name="post">Post</string>
     <string name="announcement_posted">Announcement posted successfully</string>
+    <string name="announcement_updated">Announcement updated successfully</string>
+    <string name="delete_announcement_title">Delete announcement?</string>
+    <string name="delete_announcement_message">This announcement will be permanently deleted.</string>
+    <string name="delete">Delete</string>
     <string name="ann_cat_general">General</string>
     <string name="ann_cat_maintenance">Maintenance</string>
     <string name="ann_cat_emergency">Emergency</string>

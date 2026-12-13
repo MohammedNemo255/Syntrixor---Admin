@@ -5,6 +5,7 @@ import com.syntrixor.syntrixoradmin.data.model.Admin
 import com.syntrixor.syntrixoradmin.data.model.Announcement
 import com.syntrixor.syntrixoradmin.data.model.AnnouncementCategory
 import com.syntrixor.syntrixoradmin.data.model.AnnouncementPriority
+import com.syntrixor.syntrixoradmin.data.model.AnnouncementTarget
 import com.syntrixor.syntrixoradmin.data.model.Category
 import com.syntrixor.syntrixoradmin.data.model.DashboardStats
 import com.syntrixor.syntrixoradmin.data.model.MaintenanceRequest
@@ -506,7 +507,8 @@ class MockAdminRepository : IAdminRepository {
         category: AnnouncementCategory,
         priority: AnnouncementPriority,
         imageUri: String?,
-        scheduledAt: String?
+        scheduledAt: String?,
+        target: AnnouncementTarget
     ): Result<Announcement> {
         delay(700.milliseconds)
         val new = Announcement(
@@ -518,7 +520,8 @@ class MockAdminRepository : IAdminRepository {
             category,
             priority,
             imageUri,
-            scheduledAt
+            scheduledAt,
+            target
         )
         announcements.add(new)
         return Result.success(new)
@@ -531,7 +534,8 @@ class MockAdminRepository : IAdminRepository {
         category: AnnouncementCategory,
         priority: AnnouncementPriority,
         imageUri: String?,
-        scheduledAt: String?
+        scheduledAt: String?,
+        target: AnnouncementTarget
     ): Result<Announcement> {
         delay(600.milliseconds)
         val index = announcements.indexOfFirst { it.id == id }
@@ -542,7 +546,8 @@ class MockAdminRepository : IAdminRepository {
             category = category,
             priority = priority,
             imageUri = imageUri,
-            scheduledAt = scheduledAt
+            scheduledAt = scheduledAt,
+            target = target
         )
         announcements[index] = updated
         return Result.success(updated)

@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.syntrixor.syntrixoradmin.R
 import com.syntrixor.syntrixoradmin.data.model.Technician
 import com.syntrixor.syntrixoradmin.ui.components.SyntrixorTopBar
+import com.syntrixor.syntrixoradmin.ui.components.asLtr
 import com.syntrixor.syntrixoradmin.ui.theme.Dimens
 import com.syntrixor.syntrixoradmin.ui.theme.Success
 import com.syntrixor.syntrixoradmin.ui.theme.SyntrixorAdminPreviewTheme
@@ -93,7 +94,7 @@ fun TechnicianDetailPane(
             )
             Spacer(Modifier.height(Dimens.SpaceXs))
             Text(
-                text = technician.phone,
+                text = technician.phone.asLtr(),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -128,7 +129,7 @@ fun TechnicianDetailPane(
                     .padding(Dimens.SpaceLg),
                 verticalArrangement = Arrangement.spacedBy(Dimens.SpaceMd)
             ) {
-                DetailRow(stringResource(R.string.phone), technician.phone)
+                DetailRow(stringResource(R.string.phone), technician.phone.asLtr())
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 DetailRow(stringResource(R.string.specialization), technician.specialization)
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)

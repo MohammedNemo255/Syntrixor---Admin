@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.syntrixor.syntrixoradmin.R
 import com.syntrixor.syntrixoradmin.data.model.Resident
 import com.syntrixor.syntrixoradmin.ui.components.SyntrixorTopBar
+import com.syntrixor.syntrixoradmin.ui.components.asLtr
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.TopAppBarDefaults
 import com.syntrixor.syntrixoradmin.ui.theme.Dimens
@@ -98,7 +99,7 @@ fun ResidentDetailPane(
             )
             Spacer(Modifier.height(Dimens.SpaceXs))
             Text(
-                text = resident.phone,
+                text = resident.phone.asLtr(),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -120,7 +121,7 @@ fun ResidentDetailPane(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 DetailRow(stringResource(R.string.floor), resident.floor.toString())
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                DetailRow(stringResource(R.string.phone), resident.phone)
+                DetailRow(stringResource(R.string.phone), resident.phone.asLtr())
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 DetailRow(stringResource(R.string.total_requests), resident.totalRequests.toString())
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)

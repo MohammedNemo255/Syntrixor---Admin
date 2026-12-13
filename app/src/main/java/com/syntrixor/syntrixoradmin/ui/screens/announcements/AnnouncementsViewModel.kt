@@ -132,8 +132,8 @@ class AnnouncementsViewModel : ViewModel() {
                 newCategory = ann.category,
                 newPriority = ann.priority,
                 attachedImageUri = ann.imageUri?.let { uriStr -> Uri.parse(uriStr) },
-                target = AnnouncementTarget.ALL,
-                scheduledAt = null,
+                target = ann.target,
+                scheduledAt = ann.scheduledAt,
                 navigateToCreate = true
             )
         }
@@ -146,6 +146,7 @@ class AnnouncementsViewModel : ViewModel() {
         val priority = _state.value.newPriority
         val imageUri = _state.value.attachedImageUri?.toString()
         val scheduled = _state.value.scheduledAt
+        val target = _state.value.target
         val editId = _state.value.editingId
         if (title.isBlank() || body.isBlank()) return
 
@@ -159,10 +160,11 @@ class AnnouncementsViewModel : ViewModel() {
                     category,
                     priority,
                     imageUri,
-                    scheduled
+                    scheduled,
+                    target
                 )
             } else {
-                repo.postAnnouncement(title, body, category, priority, imageUri, scheduled)
+                repo.postAnnouncement(title, body, category, priority, imageUri, scheduled, target)
             }
             result
                 .onSuccess { item ->
@@ -176,7 +178,7 @@ class AnnouncementsViewModel : ViewModel() {
                             isPosting = false,
                             editingId = null,
                             announcements = updatedList,
-                            successMessage = "posted",
+                            successMessage = if (editId != null) "updated" else "posted",
                             postSuccess = true
                         )
                     }

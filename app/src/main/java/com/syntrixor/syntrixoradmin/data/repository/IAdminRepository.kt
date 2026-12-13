@@ -4,6 +4,7 @@ import com.syntrixor.syntrixoradmin.data.model.Admin
 import com.syntrixor.syntrixoradmin.data.model.Announcement
 import com.syntrixor.syntrixoradmin.data.model.AnnouncementCategory
 import com.syntrixor.syntrixoradmin.data.model.AnnouncementPriority
+import com.syntrixor.syntrixoradmin.data.model.AnnouncementTarget
 import com.syntrixor.syntrixoradmin.data.model.DashboardStats
 import com.syntrixor.syntrixoradmin.data.model.MaintenanceRequest
 import com.syntrixor.syntrixoradmin.data.model.RequestStatus
@@ -24,8 +25,8 @@ interface IAdminRepository {
     suspend fun getTechnicians(): Result<List<Technician>>
     suspend fun getResidents(): Result<List<Resident>>
     suspend fun getAnnouncements(): Result<List<Announcement>>
-    suspend fun postAnnouncement(title: String, body: String, category: AnnouncementCategory, priority: AnnouncementPriority, imageUri: String? = null, scheduledAt: String? = null): Result<Announcement>
-    suspend fun updateAnnouncement(id: String, title: String, body: String, category: AnnouncementCategory, priority: AnnouncementPriority, imageUri: String?, scheduledAt: String?): Result<Announcement>
+    suspend fun postAnnouncement(title: String, body: String, category: AnnouncementCategory, priority: AnnouncementPriority, imageUri: String? = null, scheduledAt: String? = null, target: AnnouncementTarget = AnnouncementTarget.ALL): Result<Announcement>
+    suspend fun updateAnnouncement(id: String, title: String, body: String, category: AnnouncementCategory, priority: AnnouncementPriority, imageUri: String?, scheduledAt: String?, target: AnnouncementTarget = AnnouncementTarget.ALL): Result<Announcement>
     suspend fun deleteAnnouncement(id: String): Result<Unit>
     suspend fun toggleAnnouncementActive(id: String): Result<Announcement>
 

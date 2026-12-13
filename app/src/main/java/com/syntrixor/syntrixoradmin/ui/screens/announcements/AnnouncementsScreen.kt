@@ -23,6 +23,8 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -71,6 +73,7 @@ fun AnnouncementsScreen(
     val state by vm.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val postedMsg = stringResource(R.string.announcement_posted)
+    val updatedMsg = stringResource(R.string.announcement_updated)
 
     // Navigate to Create/Edit when triggered by ViewModel
     LaunchedEffect(state.navigateToCreate) {
@@ -82,7 +85,7 @@ fun AnnouncementsScreen(
 
     LaunchedEffect(state.successMessage) {
         if (state.successMessage != null) {
-            snackbarHostState.showSnackbar(postedMsg)
+            snackbarHostState.showSnackbar(if (state.successMessage == "updated") updatedMsg else postedMsg)
             vm.onEvent(AnnouncementsEvent.ClearMessage)
         }
     }
@@ -110,6 +113,23 @@ private fun AnnouncementsContent(
 ) {
     // Image viewer state
     var viewerImageUri by remember { mutableStateOf<String?>(null) }
+    var pendingDeleteId by remember { mutableStateOf<String?>(null) }
+
+    pendingDeleteId?.let { id ->
+        AlertDialog(
+            onDismissRequest = { pendingDeleteId = null },
+            title = { Text(stringResource(R.string.delete_announcement_title)) },
+            text = { Text(stringResource(R.string.delete_announcement_message)) },
+            confirmButton = {
+                TextButton(onClick = { pendingDeleteId = null; onDelete(id) }) {
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteId = null }) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
 
     Box(
         modifier = modifier
@@ -143,7 +163,7 @@ private fun AnnouncementsContent(
                         announcement = item,
                         onImageClick  = { uri -> viewerImageUri = uri },
                         onEdit        = { onEdit(item.id) },
-                        onDelete      = { onDelete(item.id) },
+                        onDelete      = { pendingDeleteId = item.id },
                         onToggleActive = { onToggleActive(item.id) }
                     )
                 }

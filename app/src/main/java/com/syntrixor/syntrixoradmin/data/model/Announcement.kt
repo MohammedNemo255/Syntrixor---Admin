@@ -9,5 +9,6 @@ data class Announcement(
     val category: AnnouncementCategory = AnnouncementCategory.GENERAL,
     val priority: AnnouncementPriority = AnnouncementPriority.LOW,
     val imageUri: String? = null,
-    val scheduledAt: String? = null
+    val scheduledAt: String? = null,
+    val target: AnnouncementTarget = AnnouncementTarget.ALL
 )
