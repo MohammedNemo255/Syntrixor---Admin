@@ -11,6 +11,9 @@ import com.syntrixor.syntrixoradmin.data.model.Category
 import com.syntrixor.syntrixoradmin.data.model.Resident
 import com.syntrixor.syntrixoradmin.data.model.Technician
 
+/** Thrown by login() when the email/password pair is rejected. */
+class InvalidCredentialsException : Exception()
+
 interface IAdminRepository {
     suspend fun login(email: String, password: String): Result<Admin>
     suspend fun getDashboardStats(): Result<DashboardStats>

@@ -20,6 +20,7 @@ import com.syntrixor.syntrixoradmin.ui.screens.announcements.CreateAnnouncementS
 import com.syntrixor.syntrixoradmin.ui.screens.home.HomeScreen
 import com.syntrixor.syntrixoradmin.ui.screens.login.LoginScreen
 import com.syntrixor.syntrixoradmin.ui.screens.requestdetail.RequestDetailScreen
+import com.syntrixor.syntrixoradmin.ui.screens.requests.RequestsViewModel
 import com.syntrixor.syntrixoradmin.ui.screens.splash.SplashScreen
 import com.syntrixor.syntrixoradmin.utils.AuthPreferences
 
@@ -112,9 +113,15 @@ fun NavGraph(navController: NavHostController) {
             arguments = listOf(navArgument("requestId") { type = NavType.StringType })
         ) { backStackEntry ->
             val requestId = backStackEntry.arguments?.getString("requestId") ?: return@composable
+            // Same instance HomeScreen uses, so the list refreshes after a change.
+            val homeEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(Screen.Home.route)
+            }
+            val requestsVm: RequestsViewModel = viewModel(homeEntry)
             RequestDetailScreen(
                 requestId = requestId,
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onStatusChanged = { requestsVm.load() }
             )
         }
 

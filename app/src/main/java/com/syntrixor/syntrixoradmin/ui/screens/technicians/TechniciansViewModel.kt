@@ -31,6 +31,16 @@ class TechniciansViewModel : ViewModel() {
         applyFilter()
     }
 
+    /** Silent reload (no spinner) used when the tab is shown again. */
+    fun refresh() {
+        viewModelScope.launch {
+            repo.getTechnicians().onSuccess { list ->
+                allTechnicians = list
+                applyFilter()
+            }
+        }
+    }
+
     fun load() {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }

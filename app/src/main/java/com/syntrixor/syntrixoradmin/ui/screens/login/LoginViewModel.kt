@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.syntrixor.syntrixoradmin.R
 import com.syntrixor.syntrixoradmin.data.AppModule
+import com.syntrixor.syntrixoradmin.data.repository.InvalidCredentialsException
 import com.syntrixor.syntrixoradmin.utils.AuthPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -90,7 +91,8 @@ class LoginViewModel(app: Application) : AndroidViewModel(app) {
                     _state.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: context.getString(R.string.error_unknown)
+                            error = if (e is InvalidCredentialsException) context.getString(R.string.error_invalid_credentials)
+                                    else context.getString(R.string.error_unknown)
                         )
                     }
                 }

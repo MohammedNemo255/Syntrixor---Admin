@@ -74,12 +74,19 @@ class MockAdminRepository : IAdminRepository {
 
     private fun isCategoryAdmin(): Boolean = assignedCats().isNotEmpty()
 
-    private val technicians = listOf(
+    private val technicians = mutableListOf(
         Technician("t1", "Ahmed Hassan", "Plumbing", "+20 100 111 2233", true, 3, 47, 4.8f),
         Technician("t2", "Mohamed Samir", "Electrical", "+20 100 222 3344", true, 2, 61, 4.7f),
         Technician("t3", "Khaled Ibrahim", "HVAC", "+20 100 333 4455", true, 1, 33, 4.9f),
         Technician("t4", "Omar Farouk", "Carpentry", "+20 100 444 5566", false, 0, 28, 4.5f),
         Technician("t5", "Youssef Nasser", "General", "+20 100 555 6677", true, 4, 55, 4.6f),
+        // Dummy technicians so every category admin has someone to assign.
+        Technician("t6", "Hassan Mahmoud", "Cleaning", "+20 100 666 7788", true, 0, 22, 4.4f),
+        Technician("t7", "Mona Adel", "Cleaning", "+20 100 777 8899", true, 1, 35, 4.8f),
+        Technician("t8", "Tarek Salem", "Painting", "+20 100 888 9900", true, 0, 19, 4.3f),
+        Technician("t9", "Sherif Gamal", "Security", "+20 100 999 0011", true, 2, 40, 4.6f),
+        Technician("t10", "Ibrahim Wael", "Elevator", "+20 101 000 1122", true, 0, 27, 4.7f),
+        Technician("t11", "Karim Fathy", "Plumbing", "+20 101 111 2233", true, 0, 15, 4.2f),
     )
 
     private val residents = listOf(
@@ -373,7 +380,7 @@ class MockAdminRepository : IAdminRepository {
             AppModule.currentAdmin = admin
             Result.success(admin)
         } else {
-            Result.failure(Exception("Invalid credentials"))
+            Result.failure(InvalidCredentialsException())
         }
     }
 
@@ -422,6 +429,11 @@ class MockAdminRepository : IAdminRepository {
         if (index == -1) return Result.failure(Exception("Request not found"))
         val tech = technicians.find { it.id == technicianId }
             ?: return Result.failure(Exception("Technician not found"))
+        val previousTechId = requests[index].assignedTechnicianId
+        if (previousTechId != tech.id) {
+            adjustTechnician(previousTechId, open = -1)
+            adjustTechnician(tech.id, open = +1)
+        }
         val updated = requests[index].copy(
             assignedTechnicianId = tech.id,
             assignedTechnicianName = tech.name,
@@ -439,9 +451,31 @@ class MockAdminRepository : IAdminRepository {
         delay(600.milliseconds)
         val index = requests.indexOfFirst { it.id == requestId }
         if (index == -1) return Result.failure(Exception("Request not found"))
-        val updated = requests[index].copy(status = status, updatedAt = "2026-07-03 09:00")
+        val old = requests[index]
+        val wasOpen = old.status == RequestStatus.PENDING || old.status == RequestStatus.IN_PROGRESS
+        val isClosing = status == RequestStatus.COMPLETED || status == RequestStatus.CANCELLED
+        if (wasOpen && isClosing) {
+            adjustTechnician(
+                old.assignedTechnicianId,
+                open = -1,
+                completed = if (status == RequestStatus.COMPLETED) +1 else 0
+            )
+        }
+        val updated = old.copy(status = status, updatedAt = "2026-07-03 09:00")
         requests[index] = updated
         return Result.success(updated)
+    }
+
+    /** Keeps the technician counters in step with request changes. */
+    private fun adjustTechnician(id: String?, open: Int = 0, completed: Int = 0) {
+        if (id == null) return
+        val i = technicians.indexOfFirst { it.id == id }
+        if (i == -1) return
+        val t = technicians[i]
+        technicians[i] = t.copy(
+            openRequestsCount = (t.openRequestsCount + open).coerceAtLeast(0),
+            completedCount = t.completedCount + completed
+        )
     }
 
     override suspend fun getTechnicians(): Result<List<Technician>> {

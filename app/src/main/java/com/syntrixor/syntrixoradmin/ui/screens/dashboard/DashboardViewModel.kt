@@ -18,6 +18,13 @@ class DashboardViewModel : ViewModel() {
 
     init { load() }
 
+    /** Silent reload (no spinner) used when the tab is shown again. */
+    fun refresh() {
+        viewModelScope.launch {
+            repo.getDashboardStats().onSuccess { stats -> _state.update { it.copy(stats = stats) } }
+        }
+    }
+
     fun load() {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }

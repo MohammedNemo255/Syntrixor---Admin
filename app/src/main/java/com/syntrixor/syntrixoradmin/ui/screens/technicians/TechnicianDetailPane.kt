@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,15 +38,23 @@ import com.syntrixor.syntrixoradmin.ui.theme.Success
 import com.syntrixor.syntrixoradmin.ui.theme.SyntrixorAdminPreviewTheme
 import com.syntrixor.syntrixoradmin.ui.theme.Violet600
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun TechnicianDetailPane(
     technician: Technician,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    inSheet: Boolean = false
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { SyntrixorTopBar(title = technician.name, onBack = onBack) },
+        topBar = {
+            SyntrixorTopBar(
+                title = technician.name,
+                onBack = onBack,
+                windowInsets = if (inSheet) WindowInsets(0) else TopAppBarDefaults.windowInsets
+            )
+        },
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         Column(

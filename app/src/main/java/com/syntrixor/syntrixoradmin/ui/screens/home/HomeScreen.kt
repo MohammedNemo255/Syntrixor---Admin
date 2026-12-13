@@ -44,6 +44,8 @@ import com.syntrixor.syntrixoradmin.ui.screens.announcements.AnnouncementsViewMo
 import com.syntrixor.syntrixoradmin.ui.screens.dashboard.DashboardScreen
 import com.syntrixor.syntrixoradmin.ui.screens.profile.ProfileScreen
 import com.syntrixor.syntrixoradmin.data.model.Resident
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import com.syntrixor.syntrixoradmin.data.model.Technician
 import com.syntrixor.syntrixoradmin.ui.screens.requestdetail.RequestDetailScreen
 import com.syntrixor.syntrixoradmin.ui.screens.requests.RequestsScreen
@@ -183,6 +185,7 @@ fun HomeScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeContent(
     selectedTab: String,
@@ -267,7 +270,24 @@ private fun HomeContent(
                     }
                 }
             } else {
-                TechniciansScreen(modifier = modifier)
+                var selectedTechnician by remember { mutableStateOf<Technician?>(null) }
+                TechniciansScreen(
+                    modifier = modifier,
+                    onTechnicianClick = { selectedTechnician = it }
+                )
+                selectedTechnician?.let { tech ->
+                    ModalBottomSheet(
+                        onDismissRequest = { selectedTechnician = null },
+                        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                    ) {
+                        TechnicianDetailPane(
+                            technician = tech,
+                            onBack = { selectedTechnician = null },
+                            modifier = Modifier.fillMaxHeight(0.9f),
+                            inSheet = true
+                        )
+                    }
+                }
             }
         }
 
@@ -294,7 +314,24 @@ private fun HomeContent(
                     }
                 }
             } else {
-                ResidentsScreen(modifier = modifier)
+                var selectedResident by remember { mutableStateOf<Resident?>(null) }
+                ResidentsScreen(
+                    modifier = modifier,
+                    onResidentClick = { selectedResident = it }
+                )
+                selectedResident?.let { res ->
+                    ModalBottomSheet(
+                        onDismissRequest = { selectedResident = null },
+                        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                    ) {
+                        ResidentDetailPane(
+                            resident = res,
+                            onBack = { selectedResident = null },
+                            modifier = Modifier.fillMaxHeight(0.9f),
+                            inSheet = true
+                        )
+                    }
+                }
             }
         }
         "announcements" -> AnnouncementsScreen(

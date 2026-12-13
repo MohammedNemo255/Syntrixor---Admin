@@ -31,19 +31,29 @@ import androidx.compose.ui.unit.sp
 import com.syntrixor.syntrixoradmin.R
 import com.syntrixor.syntrixoradmin.data.model.Resident
 import com.syntrixor.syntrixoradmin.ui.components.SyntrixorTopBar
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material3.TopAppBarDefaults
 import com.syntrixor.syntrixoradmin.ui.theme.Dimens
 import com.syntrixor.syntrixoradmin.ui.theme.Info
 import com.syntrixor.syntrixoradmin.ui.theme.SyntrixorAdminPreviewTheme
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun ResidentDetailPane(
     resident: Resident,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    inSheet: Boolean = false
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { SyntrixorTopBar(title = resident.name, onBack = onBack) },
+        topBar = {
+            SyntrixorTopBar(
+                title = resident.name,
+                onBack = onBack,
+                windowInsets = if (inSheet) WindowInsets(0) else TopAppBarDefaults.windowInsets
+            )
+        },
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         Column(

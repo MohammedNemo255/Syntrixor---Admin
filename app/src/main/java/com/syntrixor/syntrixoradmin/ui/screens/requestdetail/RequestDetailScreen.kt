@@ -99,9 +99,10 @@ private fun RequestDetailContent(
 
     LaunchedEffect(state.successMessage) {
         state.successMessage?.let {
+            // Notify first: showSnackbar suspends for seconds and is cancelled if the user leaves.
+            onStatusChanged()
             snackbarHostState.showSnackbar(it)
             onEvent(RequestDetailEvent.ClearMessage)
-            onStatusChanged()
         }
     }
     LaunchedEffect(state.error) {
@@ -237,7 +238,7 @@ private fun RequestDetailContent(
                             TextButton(onClick = { onEvent(RequestDetailEvent.AssignTechnician(tech.id)) }, modifier = Modifier.fillMaxWidth()) {
                                 Column(Modifier.fillMaxWidth()) {
                                     Text(tech.name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                                    Text("${tech.specialization}  â€¢  ${tech.openRequestsCount} ${stringResource(R.string.open_word)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("${tech.specialization}  •  ${tech.openRequestsCount} ${stringResource(R.string.open_word)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
